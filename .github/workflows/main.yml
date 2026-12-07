@@ -14,6 +14,7 @@ jobs:
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_USER_HOME: /tmp/.android
 
     steps:
       - name: Checkout repository
@@ -46,7 +47,7 @@ jobs:
 
       - name: Write Clean AndroidManifest & Build Debug APK
         run: |
-          mkdir -p app/src/main
+          mkdir -p "$ANDROID_USER_HOME" app/src/main
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
